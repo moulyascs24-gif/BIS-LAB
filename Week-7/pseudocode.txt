@@ -1,0 +1,46 @@
+Week 7: Water Quality Classification using Gene Expression Algorithm
+Pseudocode
+
+BEGIN
+    READ data choice, population_size, generations, head_length, mutation_rate, seed
+    IF any value is invalid THEN ask again
+
+    LOAD samples with features (pH, turbidity, oxygen, conductivity, temperature)
+         and label (1 = safe, 0 = unsafe)
+    SPLIT into training (75%) and test (25%)
+    NORMALISE every feature using the training mean and standard deviation
+
+    tail_length = head_length + 1
+    CREATE population_size random chromosomes
+        head = random symbols from (functions + features + constants)
+        tail = random symbols from (features + constants)
+
+    FOR generation = 1 TO generations
+        FOR each chromosome
+            tree = build the expression tree by reading the chromosome from left to right
+            FOR each training sample
+                value = evaluate tree on the sample
+                predicted = safe IF value > 0 ELSE unsafe
+            END FOR
+            fitness = (accuracy + F1-score) / 2
+        END FOR
+        REMEMBER the best chromosome so far
+
+        new_population = the 2 best chromosomes
+        WHILE new_population is not full
+            parent1, parent2 = winners of random tournaments
+            child1, child2 = crossover of parent1 and parent2
+            FOR each child
+                change each symbol with probability mutation_rate
+                with a small probability copy a short fragment into the head
+            END FOR
+            ADD children to new_population
+        END WHILE
+        population = new_population
+    END FOR
+
+    FOR training set and test set
+        PRINT accuracy, precision, recall, F1-score and confusion matrix
+    END FOR
+    PRINT best chromosome and the rule "SAFE if expression > 0"
+END

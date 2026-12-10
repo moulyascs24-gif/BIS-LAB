@@ -1,0 +1,37 @@
+=== Week 7: Water Quality Classification using Gene Expression Algorithm ===
+Features: pH, Turbidity, DissolvedOxygen, Conductivity, Temperature
+Data: 1 = generated water-quality data, 2 = my own CSV file
+Choose data [default 1]: 1
+Number of generated samples [default 600]: 600
+Population size [default 300]: 300
+Number of generations [default 150]: 150
+Head length of chromosome [default 20]: 20
+Mutation rate per symbol (0 to 1) [default 0.08]: 0.08
+Random seed [default 42]: 42
+
+Data: 600 samples, 188 safe and 412 unsafe
+
+Generation   0: best training fitness = 0.6172
+Generation  10: best training fitness = 0.6821
+Generation  20: best training fitness = 0.7297
+Generation  30: best training fitness = 0.7358
+Generation  40: best training fitness = 0.7381
+Generation  50: best training fitness = 0.7666
+Generation  60: best training fitness = 0.7666
+Generation  70: best training fitness = 0.7735
+Generation  80: best training fitness = 0.7735
+Generation  90: best training fitness = 0.7735
+Generation 100: best training fitness = 0.7735
+Generation 110: best training fitness = 0.7781
+Generation 120: best training fitness = 0.7781
+Generation 130: best training fitness = 0.7842
+Generation 140: best training fitness = 0.8104
+Generation 149: best training fitness = 0.8180
+
+Best chromosome : * 0.5 - min -0.5 pH min DissolvedOxygen * * Conductivity * -1.5 Conductivity + Conductivity + max max abs pH -2.0 Turbidity Turbidity DissolvedOxygen 0.5 Turbidity pH 1.5 2.0 2.0 Conductivity -2.0 -2.0 DissolvedOxygen -0.5 pH -2.0 -1.0 -1.5 1.0
+Evolved rule    : SAFE if (0.5 * (min(pH, min(DissolvedOxygen, (((Conductivity * (Conductivity + (max(abs(Turbidity), pH) + max(-2.0, Turbidity)))) * -1.5) * Conductivity))) - -0.5)) > 0
+(features are z-score normalised before the rule is applied)
+
+Train -> accuracy 0.862  precision 0.779  recall 0.768  F1 0.774  [TP 106 TN 282 FP 30 FN 32]
+Test  -> accuracy 0.860  precision 0.822  recall 0.740  F1 0.779  [TP 37 TN 92 FP 8 FN 13]
+Saved screenshots/water-quality-gea.png

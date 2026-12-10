@@ -1,0 +1,17 @@
+Week 7: Water Quality Classification using Gene Expression Algorithm
+Algorithm
+
+1. Start the program.
+2. Read the inputs: generated data or a CSV file, population size, number of generations, head length, mutation rate and random seed. Check that every value is valid.
+3. Select the features (pH, turbidity, dissolved oxygen, conductivity, temperature) and the class labels (1 = safe, 0 = unsafe). Split the samples into a training set (75%) and a test set (25%) and normalise the features with the training mean and standard deviation.
+4. Define the function set {+, -, *, min, max, abs} and the terminal set (the five features and some constants).
+5. Encode a rule as a chromosome: a head of random functions/terminals followed by a tail of terminals only (tail length = head length + 1), so that every chromosome gives a valid expression.
+6. Create the initial population of random chromosomes.
+7. Express each chromosome: read it from left to right to build an expression tree level by level and evaluate the tree on every sample. A sample is classified safe if the value is greater than 0.
+8. Calculate the fitness of each chromosome as the average of the training accuracy and the training F1-score.
+9. Keep the 2 best chromosomes (elitism). Select parents by tournament selection.
+10. Apply crossover (one-point or two-point), mutation of symbols and transposition of a short fragment into the head to create the next generation.
+11. Repeat steps 8-10 for the given number of generations, remembering the best chromosome.
+12. Evaluate the best rule on the training and test sets using accuracy, precision, recall and F1-score.
+13. Display the best chromosome, the evolved rule and the metrics, and save the plot.
+14. Stop.
