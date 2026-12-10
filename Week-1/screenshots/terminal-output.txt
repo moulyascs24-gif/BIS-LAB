@@ -1,0 +1,25 @@
+=== Week 1: University Timetable using Genetic Algorithm ===
+Courses : CS101, CS102, CS103, EE101, EE102, MATH101
+Rooms   : Room 101 (Lecture), Room 102 (Lecture), Lab A (Lab)
+Slots   : Mon 9:00, Mon 11:00, Wed 9:00, Wed 11:00, Fri 9:00
+
+Population size [default 50]: 60
+Number of generations [default 100]: 100
+Mutation rate (0 to 1) [default 0.15]: 0.15
+Tournament size [default 5]: 5
+Random seed [default 42]: 42
+
+Generation   0: best fitness = 0.5000
+Perfect schedule found at Generation 1!
+
+Final Best Fitness: 1.0000
+
+Generated Timetable:
+Course     | Faculty      | Room (Type)        | Timeslot
+------------------------------------------------------------
+CS101      | Dr. Sharma   | Room 101 (Lecture) | Wed 9:00
+CS102      | Dr. Patel    | Lab A (Lab)        | Wed 11:00
+CS103      | Dr. Sharma   | Room 101 (Lecture) | Wed 11:00
+EE101      | Dr. Iyer     | Room 101 (Lecture) | Mon 11:00
+EE102      | Dr. Iyer     | Lab A (Lab)        | Mon 9:00
+MATH101    | Dr. Nair     | Room 102 (Lecture) | Mon 9:00

@@ -1,0 +1,47 @@
+Week 1: University Timetable Optimization using Genetic Algorithm
+Pseudocode
+
+BEGIN
+    READ population_size, generations, mutation_rate, tournament_size, seed
+    IF any value is outside its allowed range THEN ask again
+
+    SET the random seed
+    CREATE population of population_size random timetables
+        (each course gets a random room and a random timeslot)
+
+    FOR generation = 0 TO generations - 1
+        FOR each timetable in population
+            clashes = 0
+            FOR each course in the timetable
+                IF the same faculty already teaches in this timeslot THEN clashes = clashes + 1
+                IF the same room is already used in this timeslot THEN clashes = clashes + 1
+                IF room type is not the type the course needs THEN clashes = clashes + 1
+            END FOR
+            fitness = 1 / (1 + clashes)
+        END FOR
+
+        SORT population from best fitness to worst fitness
+        IF best fitness = 1 THEN
+            PRINT "Perfect schedule found"
+            EXIT the loop
+        END IF
+
+        new_population = the 2 best timetables
+        WHILE new_population is not full
+            parent1 = best of tournament_size randomly chosen timetables
+            parent2 = best of tournament_size randomly chosen timetables
+            split = random point in the course list
+            child1 = courses before split from parent1 + courses after split from parent2
+            child2 = courses before split from parent2 + courses after split from parent1
+            FOR each course in child1 and child2
+                IF random number < mutation_rate THEN
+                    give the course a new random room and a new random timeslot
+                END IF
+            END FOR
+            ADD child1 and child2 to new_population
+        END WHILE
+        population = new_population
+    END FOR
+
+    PRINT best timetable (course, faculty, room, timeslot) and its fitness
+END

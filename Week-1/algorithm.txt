@@ -1,0 +1,16 @@
+Week 1: University Timetable Optimization using Genetic Algorithm
+Algorithm
+
+1. Start the program.
+2. Read the GA parameters from the user: population size, number of generations, mutation rate, tournament size and random seed. Check that each value is in its allowed range.
+3. Fix the problem data: the six courses, their faculty, the three rooms with their types and the five timeslots.
+4. Create the initial population: every individual is a timetable in which each course gets a random room and a random timeslot.
+5. Calculate the fitness of every individual. Count the clashes (same faculty at the same time, same room at the same time, wrong room type) and use fitness = 1 / (1 + clashes). A fitness of 1.0 means no clash.
+6. Sort the population from best to worst. If the best fitness is 1.0, stop and go to step 12.
+7. Copy the 2 best individuals (elites) into the next generation.
+8. Select two parents using tournament selection (the best of a few random individuals).
+9. Apply single-point crossover to the two parents to create two children.
+10. Apply mutation: each course of a child gets a new random room and timeslot with probability equal to the mutation rate. Add the children to the next generation. Repeat steps 8-10 until the next generation is full.
+11. Replace the old population with the new one and repeat from step 5 until the number of generations is finished.
+12. Display the best timetable and its fitness.
+13. Stop.
