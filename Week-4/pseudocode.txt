@@ -1,0 +1,33 @@
+Week 4: Feature Selection for Network Intrusion Detection using Cuckoo Search
+Pseudocode
+
+BEGIN
+    READ dataset choice (generated data or CSV file)
+    READ nests, iterations, pa, penalty, seed
+    IF any value is invalid THEN ask again
+
+    SPLIT data into training, validation and test sets
+    CREATE nests = random vectors (one number per feature)
+    FOR each nest
+        mask = for each feature, select it with probability sigmoid(nest value)
+        IF mask is empty THEN select one random feature
+        train decision tree on training data using the selected features
+        accuracy = accuracy on the validation data
+        cost = (1 - accuracy) + penalty * (selected features / total features)
+    END FOR
+    best = nest with the lowest cost
+
+    FOR iteration = 1 TO iterations
+        FOR each nest i
+            new_nest = nest i + 0.5 * Levy flight step
+            evaluate new_nest (mask, accuracy, cost)
+            j = random nest
+            IF cost of new_nest < cost of nest j THEN nest j = new_nest
+        END FOR
+        abandon the worst pa fraction of nests and replace them by random nests
+        IF the best nest now is better than best THEN best = that nest
+    END FOR
+
+    train decision tree on the best features and compute test accuracy
+    PRINT selected features, number of features, validation accuracy, test accuracy
+END

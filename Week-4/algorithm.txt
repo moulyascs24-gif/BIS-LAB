@@ -1,0 +1,17 @@
+Week 4: Feature Selection for Network Intrusion Detection using Cuckoo Search
+Algorithm
+
+1. Start the program.
+2. Read the dataset: generate a synthetic dataset (samples, features, informative and redundant features) or load a CSV file. Check all inputs.
+3. Read the Cuckoo Search parameters: number of nests, iterations, abandon probability pa, feature penalty and random seed.
+4. Split the data into training, validation and test sets. The test set is not used during the search.
+5. Create the nests: each nest is a vector of random numbers, one per feature.
+6. Convert a nest into a feature mask with the sigmoid function (feature k is selected if a random number is smaller than 1 / (1 + e^-x_k)). At least one feature is always selected.
+7. Calculate the cost of a nest: train a decision tree on the selected features and use cost = (1 - validation accuracy) + penalty x (selected features / total features).
+8. For every nest, make a new solution with a Levy flight step. Compare it with a randomly chosen nest and replace that nest if the new solution has a lower cost.
+9. Abandon the worst nests (fraction pa) and replace them with new random nests.
+10. Remember the best solution found so far.
+11. Repeat steps 8-10 for the given number of iterations.
+12. Train the decision tree on the best feature subset and measure the test accuracy.
+13. Display the selected features, validation accuracy and test accuracy.
+14. Stop.
