@@ -1,0 +1,20 @@
+=== Week 5: NIDS Feature Selection using Grey Wolf Optimizer ===
+Dataset: 1 = synthetic network data (generated), 2 = my own CSV file
+Choose dataset [default 1]: 1
+Number of samples [default 1000]: 1000
+Number of features [default 20]: 20
+Informative features [default 8]: 8
+Redundant features [default 4]: 4
+Dataset random seed [default 42]: 42
+Dataset: 1000 samples, 20 features, classes = [0, 1]
+Number of wolves [default 15]: 15
+Number of iterations [default 30]: 30
+Feature-count penalty [default 0.05]: 0.05
+Random seed [default 42]: 42
+
+Running Grey Wolf Optimizer ...
+
+Selected feature indices: [0, 2, 3, 6, 10, 15, 16]
+Number of selected features: 7 out of 20
+Validation accuracy: 80.00%
+Test accuracy: 75.00%

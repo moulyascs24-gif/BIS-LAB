@@ -1,0 +1,18 @@
+Week 5: Feature Selection for Network Intrusion Detection using Grey Wolf Optimizer
+Algorithm
+
+1. Start the program.
+2. Read the dataset: generate a synthetic dataset or load a CSV file. Check all inputs.
+3. Read the GWO parameters: number of wolves, iterations, feature penalty and random seed.
+4. Split the data into training, validation and test sets. The test set is not used during the search.
+5. Create the wolves: each wolf is a vector of random numbers between 0 and 1, one per feature.
+6. Convert a wolf into a feature mask: feature k is selected if its value is 0.5 or more (at least one feature is always selected).
+7. Calculate the cost of every wolf: train a decision tree on the selected features and use cost = (1 - validation accuracy) + penalty x (selected features / total features).
+8. Rank the wolves. The three best are alpha, beta and delta. Remember the best solution found so far.
+9. Calculate a = 2 x (1 - t / iterations), which decreases from 2 to 0.
+10. For each wolf and each leader calculate A = 2a r1 - a, C = 2 r2, D = |C x leader - wolf| and the proposal leader - A x D.
+11. The new position of the wolf is the average of the three proposals, kept between 0 and 1.
+12. Repeat steps 7-11 for the given number of iterations.
+13. Train the decision tree on the best feature subset and measure the test accuracy.
+14. Display the selected features, validation accuracy and test accuracy.
+15. Stop.

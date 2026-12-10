@@ -1,0 +1,37 @@
+Week 5: Feature Selection for Network Intrusion Detection using Grey Wolf Optimizer
+Pseudocode
+
+BEGIN
+    READ dataset choice (generated data or CSV file)
+    READ wolves, iterations, penalty, seed
+    IF any value is invalid THEN ask again
+
+    SPLIT data into training, validation and test sets
+    CREATE wolves = random vectors with values between 0 and 1 (one value per feature)
+
+    FOR t = 0 TO iterations
+        FOR each wolf
+            mask = features whose value >= 0.5      (select one feature if mask is empty)
+            train decision tree on the selected features
+            accuracy = accuracy on the validation data
+            cost = (1 - accuracy) + penalty * (selected features / total features)
+        END FOR
+        RANK wolves by cost: alpha, beta, delta = the three best
+        IF best cost is better than the best so far THEN remember this mask
+        IF t = iterations THEN EXIT the loop
+
+        a = 2 * (1 - t / iterations)
+        FOR each wolf
+            FOR each leader in (alpha, beta, delta)
+                A = 2 * a * random - a
+                C = 2 * random
+                D = |C * leader - wolf|
+                proposal = leader - A * D
+            END FOR
+            wolf = average of the three proposals, kept between 0 and 1
+        END FOR
+    END FOR
+
+    train decision tree on the best features and compute test accuracy
+    PRINT selected features, number of features, validation accuracy, test accuracy
+END
