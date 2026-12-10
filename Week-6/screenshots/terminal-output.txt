@@ -1,0 +1,22 @@
+=== Week 6: Solar Panel Placement using Parallel Cellular Algorithm ===
+Roof rows [default 14]: 14
+Roof columns [default 18]: 18
+Number of solar panels [default 8]: 8
+Use the default shaded zones (4,5) and (10,13)? (y/n) [default y]: y
+Cellular grid rows [default 6]: 6
+Cellular grid columns [default 6]: 6
+Number of iterations [default 180]: 180
+Random seed [default 19]: 19
+
+Running PCA ...
+Panels: 8; normalized energy: 7.99/8
+Panel positions (row, column):
+  Panel at (11, 5)  irradiance = 0.99
+  Panel at (12, 1)  irradiance = 1.00
+  Panel at (12, 3)  irradiance = 1.00
+  Panel at (13, 0)  irradiance = 1.00
+  Panel at (13, 1)  irradiance = 1.00
+  Panel at (13, 2)  irradiance = 1.00
+  Panel at (13, 3)  irradiance = 1.00
+  Panel at (13, 4)  irradiance = 1.00
+Saved screenshots/solar-panel-placement-pca.png

@@ -1,0 +1,17 @@
+Week 6: Solar Panel Placement using Parallel Cellular Algorithm
+Algorithm
+
+1. Start the program.
+2. Read the roof size, the number of panels, the shaded zones, the size of the cellular grid, the number of iterations and the random seed. Check that the panels fit on the roof.
+3. Build the irradiance of every roof cell: it increases towards the top of the roof and decreases near every shaded zone.
+4. Create the cellular grid. Every cell holds one layout of random, different roof positions for all panels.
+5. Define the fitness of a layout as the sum of the irradiance of its panel positions.
+6. For each iteration, copy the current grid so that all cells are updated together (synchronous update).
+7. For each cell, find the best layout among its neighbouring cells (the guide).
+8. Make a child from the cell's own layout: move about a quarter of the panels to random free positions.
+9. For two random panels, copy the guide's position with probability 0.5 if that position is not already used.
+10. Keep the child only if its fitness is not lower than the old layout; otherwise keep the old layout.
+11. After all cells are updated, update the best layout found so far.
+12. Repeat steps 6-11 for the given number of iterations.
+13. Display the energy and the panel positions, and save the plot.
+14. Stop.

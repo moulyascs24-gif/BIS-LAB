@@ -1,0 +1,40 @@
+Week 6: Solar Panel Placement using Parallel Cellular Algorithm
+Pseudocode
+
+BEGIN
+    READ rows, columns, panels, shade_centers, cell_rows, cell_columns, iterations, seed
+    IF any value is invalid THEN ask again
+
+    FOR each roof cell (r, c)
+        sun[r][c] = 0.72 + 0.28 * r / (rows - 1) + 0.05 * sin(c / 2)
+        FOR each shade center
+            sun[r][c] = sun[r][c] - 0.65 * exp(-(distance squared) / 7)
+        END FOR
+        keep sun[r][c] between 0.05 and 1
+    END FOR
+
+    FOR each cell (i, j) of the cellular grid
+        layout[i][j] = "panels" different random roof positions
+    END FOR
+    best = layout with the largest total sun
+
+    FOR iteration = 1 TO iterations
+        old = copy of the whole grid                      // all cells use the old values
+        FOR each cell (i, j)
+            guide = best layout among the neighbouring cells of (i, j)
+            child = copy of old[i][j]
+            move panels/4 random panels of child to random free positions
+            FOR 2 random panels k
+                IF random number < 0.5 AND guide position k is not already in child THEN
+                    child position k = guide position k
+                END IF
+            END FOR
+            IF total sun of child >= total sun of old[i][j] THEN layout[i][j] = child
+            ELSE layout[i][j] = old[i][j]
+        END FOR
+        IF the best layout in the grid beats best THEN best = that layout
+    END FOR
+
+    PRINT energy of best and every panel position
+    SAVE plot of the roof with the panels and the convergence curve
+END
