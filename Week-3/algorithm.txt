@@ -1,0 +1,17 @@
+Week 3: PCB Routing using Ant Colony Optimization
+Algorithm
+
+1. Start the program.
+2. Read the board: use the default 6 x 6 board or enter the rows, the obstacles and the source and destination pin of every net. Check that pins are on free cells and are all different.
+3. Read the ACO parameters: number of ants, iterations, alpha, beta, evaporation rate rho, deposit Q, bend penalty and random seed.
+4. Set the pheromone on every edge of every net to 1.0.
+5. For every iteration and for every ant, shuffle the order of the nets and route the nets one after another.
+6. To route a net, start at the source. List the neighbouring cells that are free, not used by an earlier net, not already visited by this ant and not another net's pin.
+7. Give each neighbour a weight = (pheromone ^ alpha) x (heuristic ^ beta), where heuristic = 1 / (1 + distance to destination + bend penalty if the ant turns).
+8. Choose the next cell randomly in proportion to the weights. Add 1 to the cost, and add the bend penalty if the ant turned.
+9. Repeat steps 6-8 until the destination is reached. If the ant gets stuck, discard this ant.
+10. If an ant routed all nets, store the solution and keep it if it is the cheapest so far.
+11. After all ants: evaporate the pheromone (multiply by 1 - rho, minimum 0.01), then add Q / cost to every edge used by each complete solution.
+12. Repeat from step 5 for all iterations.
+13. Display the best routing, its cost and the board.
+14. Stop.

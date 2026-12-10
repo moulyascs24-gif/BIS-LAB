@@ -1,0 +1,45 @@
+Week 3: PCB Routing using Ant Colony Optimization
+Pseudocode
+
+BEGIN
+    READ board (grid of 0 = free, 1 = obstacle) and nets (source, destination)
+    READ ants, iterations, alpha, beta, rho, Q, bend_penalty, seed
+    IF any value is invalid THEN ask again
+
+    pheromone of every edge = 1.0
+    best_cost = infinity
+
+    FOR iteration = 1 TO iterations
+        solutions = empty list
+        FOR each ant
+            used_cells = empty set
+            total_cost = 0
+            SHUFFLE the order of the nets
+            FOR each net in that order
+                current = source
+                WHILE current is not destination
+                    candidates = neighbours of current that are free, not in used_cells,
+                                 not visited, and not another net's pin
+                    IF candidates is empty THEN this ant fails, GO TO next ant
+                    FOR each candidate
+                        heuristic = 1 / (1 + distance to destination + bend_penalty if turning)
+                        weight = pheromone ^ alpha * heuristic ^ beta
+                    END FOR
+                    current = candidate chosen randomly in proportion to its weight
+                    cost = cost + 1 (+ bend_penalty if turning)
+                END WHILE
+                add the path to used_cells
+            END FOR
+            ADD this solution to solutions
+            IF total_cost < best_cost THEN remember this routing as the best
+        END FOR
+
+        FOR each edge: pheromone = max(0.01, (1 - rho) * pheromone)       // evaporation
+        FOR each solution
+            FOR each edge on its paths: pheromone = pheromone + Q / solution cost
+        END FOR
+    END FOR
+
+    IF best routing exists THEN PRINT its cost, the path of each net and the board
+    ELSE PRINT "No complete routing found"
+END

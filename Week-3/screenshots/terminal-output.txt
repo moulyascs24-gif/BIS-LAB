@@ -1,0 +1,23 @@
+=== Week 3: PCB Routing using Ant Colony Optimization ===
+Use the default 6 x 6 board with 2 nets? (y/n) [default y]: y
+Number of ants [default 40]: 40
+Number of iterations [default 100]: 100
+Pheromone importance alpha [default 1]: 1
+Heuristic importance beta [default 3]: 3
+Evaporation rate rho (0 to 1) [default 0.2]: 0.2
+Pheromone deposit Q [default 100]: 100
+Bend penalty [default 2]: 2
+Random seed [default 42]: 42
+
+Running ACO ...
+Best routing cost: 10.0
+Net 1: [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0)]
+Net 2: [(0, 5), (1, 5), (2, 5), (3, 5), (4, 5), (5, 5)]
+
+Board (# obstacle, . free, letters = routes, capital = pins):
+  A . . . . B
+  a # # . # b
+  a . . . # b
+  a # . . . b
+  a . . # . b
+  A . . . . B
