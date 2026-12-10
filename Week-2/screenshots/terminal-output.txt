@@ -1,0 +1,19 @@
+=== Week 2: University Timetable using Particle Swarm Optimization ===
+Courses : CS101, CS102, CS103, EE101, EE102, MATH101
+Rooms   : Room 101 (Lecture), Room 102 (Lecture), Lab A (Lab)
+Slots   : Mon 9:00, Mon 11:00, Wed 9:00, Wed 11:00, Fri 9:00
+
+Number of particles [default 60]: 60
+Number of iterations [default 250]: 250
+Random seed [default 42]: 42
+Output picture file [default pso-timetable.png]: screenshots/pso-timetable.png
+
+Best cost: 0 | Hard violations: 0 | Iterations: 3
+Course     Faculty        Room         Timeslot
+CS101      Dr. Sharma     Room 102     Mon 9:00
+CS102      Dr. Patel      Lab A        Mon 9:00
+CS103      Dr. Sharma     Room 102     Wed 11:00
+EE101      Dr. Iyer       Room 101     Fri 9:00
+EE102      Dr. Iyer       Lab A        Wed 9:00
+MATH101    Dr. Nair       Room 102     Fri 9:00
+Output saved to screenshots/pso-timetable.png

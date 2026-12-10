@@ -1,0 +1,17 @@
+Week 2: University Timetable Optimization using Particle Swarm Optimization
+Algorithm
+
+1. Start the program.
+2. Read the number of particles, the number of iterations, the random seed and the output file name. Check that the values are valid.
+3. Fix the problem data: six courses, their faculty, three rooms (with types) and five timeslots.
+4. Create the swarm. Each particle has 12 numbers: a room value and a timeslot value for every course. Give every particle a random position and a random velocity.
+5. Decode every particle by rounding its numbers to valid room and timeslot numbers.
+6. Calculate the cost of every particle: 1000 x (faculty clashes + room clashes + room-type errors) + faculty gaps + day imbalance. A lower cost is better.
+7. Store each particle's best position (pbest) and the best position of the swarm (gbest).
+8. For each iteration, reduce the inertia weight w linearly from 0.9 to 0.4.
+9. Update each particle's velocity: v = w*v + 1.7*r1*(pbest - x) + 1.7*r2*(gbest - x). Keep the velocity inside its limit.
+10. Move each particle: x = x + v, and keep it inside the allowed range.
+11. Evaluate the new positions. Update pbest and gbest wherever the cost improved.
+12. If the best cost is 0, stop. Otherwise repeat from step 8 until all iterations are done.
+13. Display the best timetable, save the timetable and convergence picture.
+14. Stop.

@@ -1,0 +1,36 @@
+Week 2: University Timetable Optimization using Particle Swarm Optimization
+Pseudocode
+
+BEGIN
+    READ particles, iterations, seed, output_file
+    IF any value is invalid THEN ask again
+
+    SET the random seed
+    FOR each particle
+        position = random (room, timeslot) value for each of the 6 courses
+        velocity = random small values
+        pbest = position
+    END FOR
+    gbest = pbest with the lowest cost
+
+    FOR step = 0 TO iterations - 1
+        w = 0.9 - 0.5 * step / (iterations - 1)          // inertia goes from 0.9 to 0.4
+        FOR each particle
+            r1, r2 = random numbers between 0 and 1
+            velocity = w * velocity + 1.7 * r1 * (pbest - position) + 1.7 * r2 * (gbest - position)
+            limit velocity to its allowed range
+            position = position + velocity
+            limit position to its allowed range
+
+            timetable = round position to whole room and timeslot numbers
+            cost = 1000 * (faculty clashes + room clashes + room type errors)
+                   + faculty gaps + day imbalance
+            IF cost < cost of pbest THEN pbest = position
+            IF cost < cost of gbest THEN gbest = position
+        END FOR
+        IF cost of gbest = 0 THEN EXIT the loop
+    END FOR
+
+    PRINT best timetable and its cost
+    SAVE picture of the timetable and the convergence curve
+END
